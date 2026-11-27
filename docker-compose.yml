@@ -1,0 +1,13 @@
+services:
+  neo4j:
+    image: neo4j:5.24-community
+    container_name: atmograph-neo4j
+    ports:
+      - "7474:7474"   # Neo4j Browser (http://localhost:7474)
+      - "7687:7687"   # Bolt (used by the backend)
+    environment:
+      - NEO4J_AUTH=neo4j/atmograph123
+    volumes:
+      - neo4j_data:/data
+volumes:
+  neo4j_data:

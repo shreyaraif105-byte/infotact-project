@@ -1,0 +1,29 @@
+{
+  "entities": [
+    {"id": "sup_rawmat_cn", "name": "Lithium Mines Ltd", "type": "supplier", "country": "China"},
+    {"id": "sup_chips_tw", "name": "Taiwan Chip Fab", "type": "supplier", "country": "Taiwan"},
+    {"id": "sup_plastic_in", "name": "Gujarat Polymers", "type": "supplier", "country": "India"},
+    {"id": "fac_battery_cn", "name": "Shenzhen Battery Plant", "type": "manufacturer", "country": "China"},
+    {"id": "fac_phone_in", "name": "Noida Phone Assembly", "type": "manufacturer", "country": "India"},
+    {"id": "port_shanghai", "name": "Shanghai Port", "type": "port", "country": "China"},
+    {"id": "port_mundra", "name": "Mundra Port", "type": "port", "country": "India"},
+    {"id": "wh_delhi", "name": "Delhi Warehouse", "type": "warehouse", "country": "India"},
+    {"id": "ret_online", "name": "Online Retailer", "type": "retailer", "country": "India"},
+    {"id": "ret_stores", "name": "Retail Store Chain", "type": "retailer", "country": "India"}
+  ],
+  "links": [
+    {"source": "sup_rawmat_cn", "target": "fac_battery_cn", "weight": 0.9, "lead_days": 5},
+    {"source": "fac_battery_cn", "target": "port_shanghai", "weight": 0.8, "lead_days": 2},
+    {"source": "sup_chips_tw", "target": "port_shanghai", "weight": 0.7, "lead_days": 3},
+    {"source": "port_shanghai", "target": "port_mundra", "weight": 0.85, "lead_days": 14},
+    {"source": "port_mundra", "target": "fac_phone_in", "weight": 0.8, "lead_days": 2},
+    {"source": "sup_plastic_in", "target": "fac_phone_in", "weight": 0.4, "lead_days": 3},
+    {"source": "fac_phone_in", "target": "wh_delhi", "weight": 0.9, "lead_days": 1},
+    {"source": "wh_delhi", "target": "ret_online", "weight": 0.7, "lead_days": 2},
+    {"source": "wh_delhi", "target": "ret_stores", "weight": 0.6, "lead_days": 3}
+  ],
+  "events": [
+    {"id": "evt_shanghai_closure", "title": "Typhoon closes Shanghai Port", "severity": 0.9,
+     "description": "Sample disruption for demo", "affected": ["port_shanghai"]}
+  ]
+}
